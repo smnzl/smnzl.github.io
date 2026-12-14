@@ -3,6 +3,13 @@
   "base": "https://smnzl.github.io",
   "posts": [
     {
+      "title": "Grok 怎么辅助核实热点消息？从一条传闻列出查证清单",
+      "slug": "grok",
+      "day": "2026-12-14",
+      "description": "热点消息刚出现时，最难判断的往往是：一张截图能证明什么，一句转述又省略了哪些条件。可以让 Grok 帮忙拆解传闻、寻找原始出处并比对不同说法，但打开原文、逐项核对仍要由你完成。下面用一条假设的停课消息，演示如何列出查证清单。 先把一句传闻拆成几个问题 假设家长群有人转发",
+      "tag": "信息核实"
+    },
+    {
       "title": "GPT 怎么写周报？把零散工作记录整理成可核对的初稿",
       "slug": "gpt",
       "day": "2026-12-14",
@@ -18,9 +25,9 @@
     }
   ],
   "managed": {
-    "posts/index.html": "8719fd686f279ed4bfd8583397a5fee7a5668472",
-    "_md/README.md": "1887bc62a9d3f9c300d1953b3ee7af9b13ce9d75",
-    "sitemap.xml": "f77b23bb024a9e3ce9c57ec8e21d0dde3e2e25fd",
-    "index.html": "8719fd686f279ed4bfd8583397a5fee7a5668472"
+    "posts/index.html": "ebe80565123906174e4f02e176b6b74d81f2e320",
+    "_md/README.md": "14a49a5e0e123e4735df28c0f5daa586383cc37e",
+    "sitemap.xml": "ceb1723efb8d0395fe09f96b673259e98d8debbf",
+    "index.html": "ebe80565123906174e4f02e176b6b74d81f2e320"
   }
 }
