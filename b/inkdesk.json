@@ -33,8 +33,8 @@
   ],
   "managed": {
     "posts/index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
-    "_md/README.md": "331c4640fd06e0ce13e477f0943c87ec0b312f2e",
     "sitemap.xml": "da1abdb3f5d9ae30cd9a57f9399ec26748bfd99e",
-    "index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1"
+    "index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
+    "b/README.md": "331c4640fd06e0ce13e477f0943c87ec0b312f2e"
   }
 }
