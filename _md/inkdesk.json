@@ -3,6 +3,13 @@
   "base": "https://smnzl.github.io",
   "posts": [
     {
+      "title": "Gemini 怎么整理会议纪要？把讨论转成决定和待办事项",
+      "slug": "gemini",
+      "day": "2026-12-14",
+      "description": "用 Gemini 整理会议纪要，关键不是复述“大家说了什么”，而是把它拆成已经决定的事、谁来做，以及还没定的问题。准备好转写或笔记后，先按明确规则提取，再对照原文核对负责人、期限和前提，最后发给参会者确认。 先补齐会议背景 若使用 Google Meet，可先查看会议界",
+      "tag": "职场效率"
+    },
+    {
       "title": "Grok 怎么辅助核实热点消息？从一条传闻列出查证清单",
       "slug": "grok",
       "day": "2026-12-14",
@@ -25,9 +32,9 @@
     }
   ],
   "managed": {
-    "posts/index.html": "ebe80565123906174e4f02e176b6b74d81f2e320",
-    "_md/README.md": "14a49a5e0e123e4735df28c0f5daa586383cc37e",
-    "sitemap.xml": "ceb1723efb8d0395fe09f96b673259e98d8debbf",
-    "index.html": "ebe80565123906174e4f02e176b6b74d81f2e320"
+    "posts/index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
+    "_md/README.md": "331c4640fd06e0ce13e477f0943c87ec0b312f2e",
+    "sitemap.xml": "da1abdb3f5d9ae30cd9a57f9399ec26748bfd99e",
+    "index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1"
   }
 }
