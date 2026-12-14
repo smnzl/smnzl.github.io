@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 怎么写周报？把零散工作记录整理成可核对的初稿</title><meta name="description" content="用 GPT 写周报，省事的做法不是一上来就让它写得漂亮，而是先整理可回查的记录，核对事实后再生成初稿。把进度、交付物、待解决问题和下周安排分开，并为关键结论保留记录编号，就能分清哪些内容有依据、哪些仍需补充。 先整理记录，保留能查证的线索 素材可以来自日历、工作群、任务"><link rel="canonical" href="https://smnzl.github.io/posts/gpt/"><meta property="og:url" content="https://smnzl.github.io/posts/gpt/">
+<meta property="og:type" content="article"><meta property="og:title" content="GPT 怎么写周报？把零散工作记录整理成可核对的初稿"><meta property="og:description" content="用 GPT 写周报，省事的做法不是一上来就让它写得漂亮，而是先整理可回查的记录，核对事实后再生成初稿。把进度、交付物、待解决问题和下周安排分开，并为关键结论保留记录编号，就能分清哪些内容有依据、哪些仍需补充。 先整理记录，保留能查证的线索 素材可以来自日历、工作群、任务">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GPT 怎么写周报？把零散工作记录整理成可核对的初稿","description":"用 GPT 写周报，省事的做法不是一上来就让它写得漂亮，而是先整理可回查的记录，核对事实后再生成初稿。把进度、交付物、待解决问题和下周安排分开，并为关键结论保留记录编号，就能分清哪些内容有依据、哪些仍需补充。 先整理记录，保留能查证的线索 素材可以来自日历、工作群、任务","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/gpt/","inLanguage":"zh-CN"}</script>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}a,summary,button{cursor:pointer}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:72px}
+.bar,main{max-width:1090px;margin:auto;padding:0 32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;font-size:14px}.bar a,.links a,.list a{text-decoration:none}.bar a:hover,.links a:hover,.list a:hover{text-decoration:underline}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-weight:700;font-size:20px}.brand svg{flex:none;color:var(--accent)}nav{display:flex;gap:22px;flex:none}
+main{margin:58px auto 0}.article{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:72px}
+h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);margin:14px 0 18px}h2{font-size:26px;margin:44px 0 16px}h3{font-size:21px;margin:30px 0 12px}.meta,footer,.crumb{font-size:14px;color:var(--soft)}.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}.tag{color:var(--accent);background:var(--wash);padding:2px 10px;border-radius:5px}
+.body{font-size:17px;line-height:1.95}.body p{margin:1em 0}.body li{margin:.45em 0}.body ul,.body ol{padding-left:1.5em}.body li::marker{color:var(--accent)}img{max-width:100%}pre,blockquote{overflow:auto;background:var(--wash);margin:22px 0;padding:15px 22px;border-radius:8px}blockquote p{margin:0!important}code{font-size:.91em;background:var(--wash);padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px}th{background:var(--wash)}
+.promotion{border:1px solid var(--line);background:var(--wash);padding:16px 22px;border-radius:12px;margin:28px 0;font-size:16px}.promotion>span{color:var(--soft);font-size:12px}.promotion p{margin:6px 0}.promotion h2,.promotion h3{margin:6px 0;font-size:20px}aside{margin-top:48px}.links{position:sticky;top:36px;max-height:86vh;overflow:auto;border-left:1px solid var(--line);padding-left:22px;font-size:14px}.links b{display:block;margin-bottom:15px}.links a{display:block;color:var(--soft);margin:10px 0}.links a:hover,.links a.active{color:var(--accent)}.links a.sub{padding-left:16px;font-size:13px}.links a.active{font-weight:650}details{display:none}hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.archive{max-width:850px}.archive input{font:inherit;padding:11px 16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px}.list article{border-bottom:1px solid var(--line);padding:24px 0}.list h2{margin:8px 0}.list a{color:var(--ink)}.list p{color:var(--soft);margin:8px 0;font-size:15px}
+@media(max-width:840px){main,.bar{padding:0 21px}main{margin-top:32px}.article{display:block}aside{display:none}details{display:block;background:var(--wash);border-radius:8px;padding:10px 16px;margin:18px 0}details .links{border:none;padding:0;max-height:none}.bar{min-height:62px}.brand{font-size:17px}.body{font-size:16px}h2{font-size:23px}.meta{gap:8px 13px;margin-bottom:22px}footer{margin-top:48px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14211f;--ink:#f0f4ee;--line:#31423e;--soft:#adbeb7;--accent:#82dfc4;--wash:#203530}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><header><div class="bar">
+<a class="brand" href="https://smnzl.github.io/posts/"><svg width="27" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M3 9l12-6 12 6-12 6zM3 15l12 6 12-6M3 21l12 6 12-6"/></svg>smnzl</a>
+<nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
+<main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　办公写作</div>
+ <h1>GPT 怎么写周报？把零散工作记录整理成可核对的初稿</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 4 分钟</span><span>1304 字</span><a href="https://github.com/smnzl/smnzl.github.io/blob/main/_md/gpt.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先整理记录，保留能查证的线索</a><a href="#part-2" class="">第一轮：列出事实和疑点</a><a href="#part-3" class="">第二轮：按读者和篇幅生成初稿</a><a href="#part-4" class="">发送前核对数字、状态和承诺</a></div></details>
+ <div class="body"><p>用 GPT 写周报，省事的做法不是一上来就让它写得漂亮，而是先整理可回查的记录，核对事实后再生成初稿。把进度、交付物、待解决问题和下周安排分开，并为关键结论保留记录编号，就能分清哪些内容有依据、哪些仍需补充。</p>
+<h2 id="part-1">先整理记录，保留能查证的线索</h2>
+<p>素材可以来自日历、工作群、任务看板和文档修订记录。收集时不必逐条润色，保留日期、事项、动作和结果即可；能证明进度的文件名、版本或任务编号也一并记下。</p>
+<p>示例记录：</p>
+<ul>
+<li>01｜周一：客服反馈，部分用户找不到订单导出入口。</li>
+<li>02｜周二：提交《订单导出入口调整方案》第一版，发到产品群征求意见。</li>
+<li>03｜周三：评审通过；开发排期未定，见任务卡 P-18。</li>
+<li>04｜周四：整理客服常见问题，写了 8 条答复，待客服负责人审核。</li>
+<li>05｜周五：开发表示下周二可以确认排期。</li>
+</ul>
+<p>编号用于回查原文。若记录含客户姓名、联系方式、账号或未公开的业务数据，先按单位要求脱敏或删除，只提交允许使用的内容，也不要把密钥和他人隐私贴进对话。</p>
+<h2 id="part-2">第一轮：列出事实和疑点</h2>
+<p>第一轮只要求整理，不要求成文。可将下面的要求与记录一起发送：</p>
+<blockquote>
+<p>请按工作事项合并以下记录，列出本周动作、最新状态、交付物、待确认问题和对应编号。只使用原文信息，缺失项写“未提及”。说法不一致时保留两种说法并标出疑点。不要把预计时间写成确定承诺，也不要补充成效。</p>
+</blockquote>
+<p>按上例，能确定的是方案已通过评审，但开发排期仍未确定。周五只说明下周二可以确认排期，不能写成“下周二开工”或“下周二交付”。客服部分只能证明写了 8 条且待审核，不能写成“已解决 8 个问题”或“答复已可使用”。</p>
+<p>补充信息应另记一条并编号。例如负责人确认“8 条中有 6 条可用”，就新增记录，不要直接改掉原来的“待审核”。</p>
+<h2 id="part-3">第二轮：按读者和篇幅生成初稿</h2>
+<p>核对清单后，再说明读者、篇幅和重点：</p>
+<blockquote>
+<p>请根据核对后的清单，写给部门负责人的周报初稿，控制在 300 字以内。按“本周进展、待跟进事项、下周安排”分段。优先写交付物和当前状态，每项末尾保留记录编号。没有依据的成效不写；尚未确定的安排注明“预计”或“待确认”。</p>
+</blockquote>
+<p>没有新增信息时，可以整理为：</p>
+<p><strong>本周进展</strong></p>
+<ul>
+<li>针对用户难以找到订单导出入口的反馈，提交调整方案第一版，并已通过评审。（01—03）</li>
+<li>完成 8 条客服常见问题答复初稿，待客服负责人审核。（04）</li>
+</ul>
+<p><strong>待跟进事项</strong></p>
+<ul>
+<li>入口调整的开发排期尚未确定。（03、05）</li>
+</ul>
+<p><strong>下周安排</strong></p>
+<ul>
+<li>预计周二与开发确认排期，开工时间待确认。（05）</li>
+</ul>
+<p>给负责人时突出状态和风险，给项目组时可保留任务编号及下一步负责人。模型生成的只是草稿，数字、状态和日期仍以原始记录为准。</p>
+<h2 id="part-4">发送前核对数字、状态和承诺</h2>
+<p>对照编号回看原文，重点检查三类容易改变原意的表述：</p>
+<ul>
+<li><strong>数字口径</strong>：写了 8 条答复，不等于解决了 8 个问题，也不等于 8 条均已采用。</li>
+<li><strong>任务状态</strong>：方案通过评审，不等于功能已经开发或上线。</li>
+<li><strong>时间含义</strong>：确认排期的日期，不等于开工日或交付日。</li>
+</ul>
+<p>如果负责人关心能否减少咨询，但功能尚未上线、也没有对比数据，就写“效果待上线后观察”，不要估算下降比例。发出前可删除正文编号，自己保留带编号的底稿；下周只追加新记录并标出变化，避免把旧计划重复写成新成果。模型可以加快归类和起草，但不能代替你对事实和对外承诺负责。</p>
+</div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先整理记录，保留能查证的线索</a><a href="#part-2" class="">第一轮：列出事实和疑点</a><a href="#part-3" class="">第二轮：按读者和篇幅生成初稿</a><a href="#part-4" class="">发送前核对数字、状态和承诺</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

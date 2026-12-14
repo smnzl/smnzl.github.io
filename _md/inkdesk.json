@@ -3,6 +3,13 @@
   "base": "https://smnzl.github.io",
   "posts": [
     {
+      "title": "GPT 怎么写周报？把零散工作记录整理成可核对的初稿",
+      "slug": "gpt",
+      "day": "2026-12-14",
+      "description": "用 GPT 写周报，省事的做法不是一上来就让它写得漂亮，而是先整理可回查的记录，核对事实后再生成初稿。把进度、交付物、待解决问题和下周安排分开，并为关键结论保留记录编号，就能分清哪些内容有依据、哪些仍需补充。 先整理记录，保留能查证的线索 素材可以来自日历、工作群、任务",
+      "tag": "办公写作"
+    },
+    {
       "title": "Claude 怎么读长文档？用原文对照表检查摘要是否遗漏关键信息",
       "slug": "claude",
       "day": "2026-12-14",
@@ -11,9 +18,9 @@
     }
   ],
   "managed": {
-    "posts/index.html": "5685322b834298269c554240c20565a51e608c36",
-    "_md/README.md": "f968a793aa43ed675f44a17f058ba1953f5ffc49",
-    "sitemap.xml": "f5502cf50d97dd855a9f4168e79fa9c47e982af0",
-    "index.html": "5685322b834298269c554240c20565a51e608c36"
+    "posts/index.html": "8719fd686f279ed4bfd8583397a5fee7a5668472",
+    "_md/README.md": "1887bc62a9d3f9c300d1953b3ee7af9b13ce9d75",
+    "sitemap.xml": "f77b23bb024a9e3ce9c57ec8e21d0dde3e2e25fd",
+    "index.html": "8719fd686f279ed4bfd8583397a5fee7a5668472"
   }
 }
