@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</title><meta name="description" content="用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 "><link rel="canonical" href="https://smnzl.github.io/posts/16/"><meta property="og:url" content="https://smnzl.github.io/posts/16/">
+<meta property="og:type" content="article"><meta property="og:title" content="GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件"><meta property="og:description" content="用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 ">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件","description":"用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 ","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/16/","inLanguage":"zh-CN"}</script>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}a,summary,button{cursor:pointer}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:72px}
+.bar,main{max-width:1090px;margin:auto;padding:0 32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;font-size:14px}.bar a,.links a,.list a{text-decoration:none}.bar a:hover,.links a:hover,.list a:hover{text-decoration:underline}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-weight:700;font-size:20px}.brand svg{flex:none;color:var(--accent)}nav{display:flex;gap:22px;flex:none}
+main{margin:58px auto 0}.article{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:72px}
+h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);margin:14px 0 18px}h2{font-size:26px;margin:44px 0 16px}h3{font-size:21px;margin:30px 0 12px}.meta,footer,.crumb{font-size:14px;color:var(--soft)}.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}.tag{color:var(--accent);background:var(--wash);padding:2px 10px;border-radius:5px}
+.body{font-size:17px;line-height:1.95}.body p{margin:1em 0}.body li{margin:.45em 0}.body ul,.body ol{padding-left:1.5em}.body li::marker{color:var(--accent)}img{max-width:100%}pre,blockquote{overflow:auto;background:var(--wash);margin:22px 0;padding:15px 22px;border-radius:8px}blockquote p{margin:0!important}code{font-size:.91em;background:var(--wash);padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px}th{background:var(--wash)}
+.promotion{border:1px solid var(--line);background:var(--wash);padding:16px 22px;border-radius:12px;margin:28px 0;font-size:16px}.promotion>span{color:var(--soft);font-size:12px}.promotion p{margin:6px 0}.promotion h2,.promotion h3{margin:6px 0;font-size:20px}aside{margin-top:48px}.links{position:sticky;top:36px;max-height:86vh;overflow:auto;border-left:1px solid var(--line);padding-left:22px;font-size:14px}.links b{display:block;margin-bottom:15px}.links a{display:block;color:var(--soft);margin:10px 0}.links a:hover,.links a.active{color:var(--accent)}.links a.sub{padding-left:16px;font-size:13px}.links a.active{font-weight:650}details{display:none}hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.archive{max-width:850px}.archive input{font:inherit;padding:11px 16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px}.list article{border-bottom:1px solid var(--line);padding:24px 0}.list h2{margin:8px 0}.list a{color:var(--ink)}.list p{color:var(--soft);margin:8px 0;font-size:15px}
+@media(max-width:840px){main,.bar{padding:0 21px}main{margin-top:32px}.article{display:block}aside{display:none}details{display:block;background:var(--wash);border-radius:8px;padding:10px 16px;margin:18px 0}details .links{border:none;padding:0;max-height:none}.bar{min-height:62px}.brand{font-size:17px}.body{font-size:16px}h2{font-size:23px}.meta{gap:8px 13px;margin-bottom:22px}footer{margin-top:48px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14211f;--ink:#f0f4ee;--line:#31423e;--soft:#adbeb7;--accent:#82dfc4;--wash:#203530}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><header><div class="bar">
+<a class="brand" href="https://smnzl.github.io/posts/"><svg width="27" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M3 9l12-6 12 6-12 6zM3 15l12 6 12-6M3 21l12 6 12-6"/></svg>smnzl</a>
+<nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
+<main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　软件测试</div>
+ <h1>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 5 分钟</span><span>1504 字</span><a href="https://github.com/smnzl/blog/blob/main/a/GitHub%20Copilot%20%E6%80%8E%E4%B9%88%E8%A1%A5%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BC%9F%E4%BB%8E%E8%B4%AD%E7%89%A9%E8%BD%A6%E6%BB%A1%E5%87%8F%E8%A7%84%E5%88%99%E6%89%BE%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先固定可核对的规则</a><a href="#part-2" class="">每个门槛前后各测一分钱</a><a href="#part-3" class="">按核对结果生成测试</a><a href="#part-4" class="">确认测试能够抓住错误</a></div></details>
+ <div class="body"><p>用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。</p><section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
+</section>
+<h2 id="part-1">先固定可核对的规则</h2>
+<p>假设商品小计满 100 元减 10 元，满 200 元减 30 元。“满”按大于或等于门槛计算。两档不叠加，只取已达到的最高一档，每笔订单只减一次。运费不计入门槛，但要加入实付金额。</p>
+<p>待测函数是 <code>payable(subtotal_fen, shipping_fen)</code>，参数与返回值都以分为单位。打开函数和已有测试后，第一步只要求分析，不写代码：</p>
+<blockquote>
+<p>对照上述规则和已有测试，列出尚未覆盖的边界。用表格给出商品小计、运费、预期实付和理由，金额统一用分。若实现与规则冲突，请单独指出。</p>
+</blockquote>
+<p>规则必须独立于实现给出。假如代码把“满 100 元”写成“超过 100 元”，Copilot 顺着实现生成预期，就会把错误一起写进测试。交给它之前先复算单位：100 元是 10000 分，减免 10 元应减去 1000 分，不是减去 10。</p>
+<h2 id="part-2">每个门槛前后各测一分钱</h2>
+<p>运费先设为 0：差 1 分未满首档的 9999 分，实付仍是 9999；刚好 10000 分减 10 元，实付 9000；10001 分继续减 10 元，实付 9001。尚未满第二档的 19999 分，实付 18999；刚好 20000 分改为减 30 元且不叠加，实付 17000；20001 分仍减 30 元，实付 17001。</p>
+<p>刚好满 200 元最值得单独核对。实付变成 190 元，多半是命中首档后提前返回；变成 160 元，则是 10 元和 30 元被叠加。</p>
+<p>再补两种门槛序列不容易暴露的情况：小计 9999 分、运费 600 分，实付应为 10599 分，不能因为加上运费达到 100 元就减免；小计 40000 分且免运费，实付应为 37000 分，不能按两个 200 元重复扣减。</p>
+<h2 id="part-3">按核对结果生成测试</h2>
+<p>确认项目使用 pytest 后，再让 Copilot 用参数化用例补齐上述场景，保留已有测试并跳过重复项。预期金额直接写入核对过的整数，不要在测试里重写满减算法，同时沿用现有导入。</p>
+<pre><code class="language-python">@pytest.mark.parametrize(
+    &quot;subtotal, shipping, expected&quot;,
+    [
+        (9999, 0, 9999),
+        (10000, 0, 9000),
+        (10001, 0, 9001),
+        (19999, 0, 18999),
+        (20000, 0, 17000),
+        (20001, 0, 17001),
+        (9999, 600, 10599),
+        (40000, 0, 37000),
+    ],
+)
+def test_payable(subtotal, shipping, expected):
+    assert payable(subtotal, shipping) == expected
+</code></pre>
+<p>以上示例假设文件已经导入 <code>pytest</code> 和 <code>payable</code>。测试只比较结果，才能在实现算错时失败。生成后还要核对参数顺序，避免小计、运费和预期值错位；10599 这个结果可以同时发现“运费被算进门槛”和“实付漏加运费”两类错误。</p>
+<p>这组用例只覆盖金额计算。数量、库存和退款应另写测试，不要塞进同一组参数，否则失败时难以判断是门槛错了，还是其他规则错了。</p>
+<h2 id="part-4">确认测试能够抓住错误</h2>
+<p>先运行 <code>pytest -q</code>，确认新增和原有测试都通过。随后仅在本地把首档条件从 <code>&gt;= 10000</code> 临时改成 <code>&gt; 10000</code> 并重新运行。小计恰好 10000 分的用例应当失败；如果它仍通过，说明刚好满门槛的情况没有被断言。验证后撤销改动，再完整跑一次。</p>
+<p>Copilot 若继续建议负数金额、空购物车或优惠券叠加，先查接口约定。这些行为无法只凭满减规则确定，例如负数既可能由本函数拒绝，也可能由上游校验。未确认的内容只记录为待办，不要写成以后必须遵守的断言。</p>
+</div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先固定可核对的规则</a><a href="#part-2" class="">每个门槛前后各测一分钱</a><a href="#part-3" class="">按核对结果生成测试</a><a href="#part-4" class="">确认测试能够抓住错误</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM 怎么准备开卷考试？按教材章节整理复习问题</title><meta name="description" content="开卷考试允许查阅资料，但临场翻书容易把时间耗在找位置上。用 NotebookLM 备考，可以按教材章节生成复习问题、核对查阅线索，再用限时练习检验索引是否好用。考前最终准备两份材料：一份章节问题清单，一份考场速查索引。 先按教材目录整理资料 开始前先确认考试范围和开卷规"><link rel="canonical" href="https://smnzl.github.io/posts/12/"><meta property="og:url" content="https://smnzl.github.io/posts/12/">
+<meta property="og:type" content="article"><meta property="og:title" content="NotebookLM 怎么准备开卷考试？按教材章节整理复习问题"><meta property="og:description" content="开卷考试允许查阅资料，但临场翻书容易把时间耗在找位置上。用 NotebookLM 备考，可以按教材章节生成复习问题、核对查阅线索，再用限时练习检验索引是否好用。考前最终准备两份材料：一份章节问题清单，一份考场速查索引。 先按教材目录整理资料 开始前先确认考试范围和开卷规">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NotebookLM 怎么准备开卷考试？按教材章节整理复习问题","description":"开卷考试允许查阅资料，但临场翻书容易把时间耗在找位置上。用 NotebookLM 备考，可以按教材章节生成复习问题、核对查阅线索，再用限时练习检验索引是否好用。考前最终准备两份材料：一份章节问题清单，一份考场速查索引。 先按教材目录整理资料 开始前先确认考试范围和开卷规","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/12/","inLanguage":"zh-CN"}</script>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}a,summary,button{cursor:pointer}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:72px}
+.bar,main{max-width:1090px;margin:auto;padding:0 32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;font-size:14px}.bar a,.links a,.list a{text-decoration:none}.bar a:hover,.links a:hover,.list a:hover{text-decoration:underline}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-weight:700;font-size:20px}.brand svg{flex:none;color:var(--accent)}nav{display:flex;gap:22px;flex:none}
+main{margin:58px auto 0}.article{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:72px}
+h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);margin:14px 0 18px}h2{font-size:26px;margin:44px 0 16px}h3{font-size:21px;margin:30px 0 12px}.meta,footer,.crumb{font-size:14px;color:var(--soft)}.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}.tag{color:var(--accent);background:var(--wash);padding:2px 10px;border-radius:5px}
+.body{font-size:17px;line-height:1.95}.body p{margin:1em 0}.body li{margin:.45em 0}.body ul,.body ol{padding-left:1.5em}.body li::marker{color:var(--accent)}img{max-width:100%}pre,blockquote{overflow:auto;background:var(--wash);margin:22px 0;padding:15px 22px;border-radius:8px}blockquote p{margin:0!important}code{font-size:.91em;background:var(--wash);padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px}th{background:var(--wash)}
+.promotion{border:1px solid var(--line);background:var(--wash);padding:16px 22px;border-radius:12px;margin:28px 0;font-size:16px}.promotion>span{color:var(--soft);font-size:12px}.promotion p{margin:6px 0}.promotion h2,.promotion h3{margin:6px 0;font-size:20px}aside{margin-top:48px}.links{position:sticky;top:36px;max-height:86vh;overflow:auto;border-left:1px solid var(--line);padding-left:22px;font-size:14px}.links b{display:block;margin-bottom:15px}.links a{display:block;color:var(--soft);margin:10px 0}.links a:hover,.links a.active{color:var(--accent)}.links a.sub{padding-left:16px;font-size:13px}.links a.active{font-weight:650}details{display:none}hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.archive{max-width:850px}.archive input{font:inherit;padding:11px 16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px}.list article{border-bottom:1px solid var(--line);padding:24px 0}.list h2{margin:8px 0}.list a{color:var(--ink)}.list p{color:var(--soft);margin:8px 0;font-size:15px}
+@media(max-width:840px){main,.bar{padding:0 21px}main{margin-top:32px}.article{display:block}aside{display:none}details{display:block;background:var(--wash);border-radius:8px;padding:10px 16px;margin:18px 0}details .links{border:none;padding:0;max-height:none}.bar{min-height:62px}.brand{font-size:17px}.body{font-size:16px}h2{font-size:23px}.meta{gap:8px 13px;margin-bottom:22px}footer{margin-top:48px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14211f;--ink:#f0f4ee;--line:#31423e;--soft:#adbeb7;--accent:#82dfc4;--wash:#203530}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><header><div class="bar">
+<a class="brand" href="https://smnzl.github.io/posts/"><svg width="27" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M3 9l12-6 12 6-12 6zM3 15l12 6 12-6M3 21l12 6 12-6"/></svg>smnzl</a>
+<nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
+<main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　学习方法</div>
+ <h1>NotebookLM 怎么准备开卷考试？按教材章节整理复习问题</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 4 分钟</span><span>1162 字</span><a href="https://github.com/smnzl/blog/blob/main/a/NotebookLM%20%E6%80%8E%E4%B9%88%E5%87%86%E5%A4%87%E5%BC%80%E5%8D%B7%E8%80%83%E8%AF%95%EF%BC%9F%E6%8C%89%E6%95%99%E6%9D%90%E7%AB%A0%E8%8A%82%E6%95%B4%E7%90%86%E5%A4%8D%E4%B9%A0%E9%97%AE%E9%A2%98.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先按教材目录整理资料</a><a href="#part-2" class="">每章按四类题型生成问题</a><a href="#part-3" class="">核对答案并补上查阅位置</a><a href="#part-4" class="">把问题清单压成速查索引</a><a href="#part-5" class="">用限时练习检验索引</a></div></details>
+ <div class="body"><p>开卷考试允许查阅资料，但临场翻书容易把时间耗在找位置上。用 NotebookLM 备考，可以按教材章节生成复习问题、核对查阅线索，再用限时练习检验索引是否好用。考前最终准备两份材料：一份章节问题清单，一份考场速查索引。</p><section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
+</section>
+<h2 id="part-1">先按教材目录整理资料</h2>
+<p>开始前先确认考试范围和开卷规则，尤其是能否携带打印笔记、使用电子设备或联网。如果只允许纸质教材，就把 NotebookLM 用在考前整理，最后把查阅线索标到规则允许的材料上。</p>
+<p>为这门课新建笔记本，导入教材、讲义和教师提供的复习提纲。资料较多时按章命名，例如“第03章｜需求、供给与市场均衡｜教材”。完整 PDF 不必先拆分：先让它列出指定章节的小节标题，再与目录核对；漏掉小节或混入其他章节时再拆分。扫描件还要检查公式、图表和符号是否识别正确。</p>
+<h2 id="part-2">每章按四类题型生成问题</h2>
+<p>选中本章来源后先出题，暂不看答案。以“需求、供给与市场均衡”为例，可以要求：仅依据所选资料，按小节顺序覆盖概念解释、易混辨析、条件变化推理和案例应用；每题标注小节标题和查阅关键词；资料不足就注明，不要补写教材之外的内容。</p>
+<p>检查时看问题能否帮助判断。除“什么是需求”外，还可以追问：商品自身价格下降、其他条件不变，应说需求增加还是需求量增加，在图上如何表示。教材有相关图例时，把图号记在题旁。</p>
+<h2 id="part-3">核对答案并补上查阅位置</h2>
+<p>先独立作答，再让 NotebookLM 逐题列出参考答案、答题要点和来源引用。没有教师提供的评分标准时，这些要点只供自测，不能当作正式得分依据。</p>
+<p>点开引用回到原文，核对定义中的限定词、公式的适用条件以及图表注释。教材与讲义表述不一致时，分别记下出处，必要时向教师确认。</p>
+<p>印刷页码应对照考场实际使用的教材手写。PDF 页序常与纸书不同，来源引用也未必对应印刷页码。</p>
+<h2 id="part-4">把问题清单压成速查索引</h2>
+<p>问题清单适合自测，考场索引则要从题干反查教材。可按下面的格式整理：</p>
+<table>
+<thead>
+<tr>
+<th>题干线索</th>
+<th>优先判断</th>
+<th>查阅位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>商品自身价格变化</td>
+<td>需求量变化还是需求变化</td>
+<td>第3章·需求曲线</td>
+</tr>
+<tr>
+<td>消费者收入变化</td>
+<td>正常品还是低档品</td>
+<td>第3章·影响需求的因素</td>
+</tr>
+<tr>
+<td>需求和供给同时增加</td>
+<td>均衡价格与数量能否分别确定</td>
+<td>第3章·市场均衡的变动</td>
+</tr>
+</tbody>
+</table>
+<p>表中章节名只是示例，应换成所用教材的小节，并补上核对过的页码或图号。跨章节题目可在同一行列出两处位置，注明各自要查什么。</p>
+<h2 id="part-5">用限时练习检验索引</h2>
+<p>复习几章后，从已整理的问题中抽题，打乱章节顺序并隐藏出处和关键词。练习时只使用考场允许的资料，记下找不到对应章节的题，以及查到原文仍答不完整的题。</p>
+<p>前一种情况，给索引补上题干里的常见说法；后一种情况，回到问题清单补练推理。例如能找到市场均衡图，却说不清价格为何无法确定，就分别画出需求增幅较大和供给增幅较大的情形，再对照两张图解释结果。</p>
+<p>最后再做一轮限时练习。只要能从题干迅速定位相关段落，并用自己的话写出完整答案，就不必继续扩充题库。</p>
+</div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先按教材目录整理资料</a><a href="#part-2" class="">每章按四类题型生成问题</a><a href="#part-3" class="">核对答案并补上查阅位置</a><a href="#part-4" class="">把问题清单压成速查索引</a><a href="#part-5" class="">用限时练习检验索引</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

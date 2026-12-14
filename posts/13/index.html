@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Copilot 怎么写项目进度邮件？让收件人看懂需要做什么</title><meta name="description" content="用 Microsoft Copilot 写项目进度邮件，最重要的是说清两件事：项目能否按期交付，以及收件人需要在什么时候做什么。起草前先整理已确认的事实，再让 Copilot 按对方的职责组织内容，通常比反复润色措辞更能减少追问。 先分清谁要行动，谁只需知情 同一份进度"><link rel="canonical" href="https://smnzl.github.io/posts/13/"><meta property="og:url" content="https://smnzl.github.io/posts/13/">
+<meta property="og:type" content="article"><meta property="og:title" content="Microsoft Copilot 怎么写项目进度邮件？让收件人看懂需要做什么"><meta property="og:description" content="用 Microsoft Copilot 写项目进度邮件，最重要的是说清两件事：项目能否按期交付，以及收件人需要在什么时候做什么。起草前先整理已确认的事实，再让 Copilot 按对方的职责组织内容，通常比反复润色措辞更能减少追问。 先分清谁要行动，谁只需知情 同一份进度">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Microsoft Copilot 怎么写项目进度邮件？让收件人看懂需要做什么","description":"用 Microsoft Copilot 写项目进度邮件，最重要的是说清两件事：项目能否按期交付，以及收件人需要在什么时候做什么。起草前先整理已确认的事实，再让 Copilot 按对方的职责组织内容，通常比反复润色措辞更能减少追问。 先分清谁要行动，谁只需知情 同一份进度","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/13/","inLanguage":"zh-CN"}</script>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}a,summary,button{cursor:pointer}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:72px}
+.bar,main{max-width:1090px;margin:auto;padding:0 32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;font-size:14px}.bar a,.links a,.list a{text-decoration:none}.bar a:hover,.links a:hover,.list a:hover{text-decoration:underline}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-weight:700;font-size:20px}.brand svg{flex:none;color:var(--accent)}nav{display:flex;gap:22px;flex:none}
+main{margin:58px auto 0}.article{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:72px}
+h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);margin:14px 0 18px}h2{font-size:26px;margin:44px 0 16px}h3{font-size:21px;margin:30px 0 12px}.meta,footer,.crumb{font-size:14px;color:var(--soft)}.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}.tag{color:var(--accent);background:var(--wash);padding:2px 10px;border-radius:5px}
+.body{font-size:17px;line-height:1.95}.body p{margin:1em 0}.body li{margin:.45em 0}.body ul,.body ol{padding-left:1.5em}.body li::marker{color:var(--accent)}img{max-width:100%}pre,blockquote{overflow:auto;background:var(--wash);margin:22px 0;padding:15px 22px;border-radius:8px}blockquote p{margin:0!important}code{font-size:.91em;background:var(--wash);padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px}th{background:var(--wash)}
+.promotion{border:1px solid var(--line);background:var(--wash);padding:16px 22px;border-radius:12px;margin:28px 0;font-size:16px}.promotion>span{color:var(--soft);font-size:12px}.promotion p{margin:6px 0}.promotion h2,.promotion h3{margin:6px 0;font-size:20px}aside{margin-top:48px}.links{position:sticky;top:36px;max-height:86vh;overflow:auto;border-left:1px solid var(--line);padding-left:22px;font-size:14px}.links b{display:block;margin-bottom:15px}.links a{display:block;color:var(--soft);margin:10px 0}.links a:hover,.links a.active{color:var(--accent)}.links a.sub{padding-left:16px;font-size:13px}.links a.active{font-weight:650}details{display:none}hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.archive{max-width:850px}.archive input{font:inherit;padding:11px 16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px}.list article{border-bottom:1px solid var(--line);padding:24px 0}.list h2{margin:8px 0}.list a{color:var(--ink)}.list p{color:var(--soft);margin:8px 0;font-size:15px}
+@media(max-width:840px){main,.bar{padding:0 21px}main{margin-top:32px}.article{display:block}aside{display:none}details{display:block;background:var(--wash);border-radius:8px;padding:10px 16px;margin:18px 0}details .links{border:none;padding:0;max-height:none}.bar{min-height:62px}.brand{font-size:17px}.body{font-size:16px}h2{font-size:23px}.meta{gap:8px 13px;margin-bottom:22px}footer{margin-top:48px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14211f;--ink:#f0f4ee;--line:#31423e;--soft:#adbeb7;--accent:#82dfc4;--wash:#203530}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><header><div class="bar">
+<a class="brand" href="https://smnzl.github.io/posts/"><svg width="27" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M3 9l12-6 12 6-12 6zM3 15l12 6 12-6M3 21l12 6 12-6"/></svg>smnzl</a>
+<nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
+<main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　职场写作</div>
+ <h1>Microsoft Copilot 怎么写项目进度邮件？让收件人看懂需要做什么</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 4 分钟</span><span>1171 字</span><a href="https://github.com/smnzl/blog/blob/main/a/Microsoft%20Copilot%20%E6%80%8E%E4%B9%88%E5%86%99%E9%A1%B9%E7%9B%AE%E8%BF%9B%E5%BA%A6%E9%82%AE%E4%BB%B6%EF%BC%9F%E8%AE%A9%E6%94%B6%E4%BB%B6%E4%BA%BA%E7%9C%8B%E6%87%82%E9%9C%80%E8%A6%81%E5%81%9A%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先分清谁要行动，谁只需知情</a><a href="#part-2" class="">给 Copilot 一份可以直接核对的记录</a><a href="#part-3" class="">在 Outlook 中写明起草要求</a><a href="#part-4" class="">收件人会读到的一封邮件</a><a href="#part-5" class="">发送前按收件人的操作顺序检查</a></div></details>
+ <div class="body"><p>用 Microsoft Copilot 写项目进度邮件，最重要的是说清两件事：项目能否按期交付，以及收件人需要在什么时候做什么。起草前先整理已确认的事实，再让 Copilot 按对方的职责组织内容，通常比反复润色措辞更能减少追问。</p><section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
+</section>
+<h2 id="part-1">先分清谁要行动，谁只需知情</h2>
+<p>同一份进度发给不同的人，开头就应不同。项目负责人要判断是否调整计划，协作同事要知道交付什么，只需知情的人则关心变化会不会影响自己的安排。</p>
+<p>假设新网站计划于 6 月 20 日上线，还有两页文案待确认。写给市场部，第一句可以是：“请在 6 月 14 日 17:00 前确认两页文案，以便开发团队按计划发布。”写给有权决定上线范围的负责人，则应改问：“如果文案未能按时确认，是否同意先上线其余页面？”</p>
+<h2 id="part-2">给 Copilot 一份可以直接核对的记录</h2>
+<p>不必先把会议纪要改成完整段落。以上述项目为例，可整理成这几条：</p>
+<ul>
+<li><strong>交付目标</strong>：计划于 6 月 20 日上线新网站。</li>
+<li><strong>当前进度</strong>：页面开发已完成；产品介绍页和常见问题页文案待确认。</li>
+<li><strong>责任与期限</strong>：请市场部小林在 6 月 14 日 17:00 前审阅共享文档并标注修改；如无修改，回复邮件确认。</li>
+<li><strong>逾期影响</strong>：开发团队将无法按原计划完成这两页的发布前检查。</li>
+<li><strong>备选方案</strong>：先上线其余页面，尚未获得项目负责人批准。</li>
+</ul>
+<p>计划、已确认事项和待批方案必须分开。尤其不能把最后一条写成团队已经决定分批上线。</p>
+<h2 id="part-3">在 Outlook 中写明起草要求</h2>
+<p>如果当前 Outlook 提供 Copilot 邮件起草功能，可在新邮件窗口打开它，输入提示并附上记录。按钮名称和入口会随版本、账号与组织配置变化，以实际界面为准。</p>
+<blockquote>
+<p>根据以下记录，起草一封发给市场部小林、抄送项目负责人的中文邮件。主题写明待办和截止日期。正文先请小林确认文案并说明反馈方式，再简述进度和逾期影响。备选方案只标注为待审批，不要求负责人在本邮件中做决定。语气礼貌、直接，正文不超过 250 字。不要补充记录中没有的日期、承诺或链接。</p>
+</blockquote>
+<h2 id="part-4">收件人会读到的一封邮件</h2>
+<p><strong>主题：请于 6 月 14 日 17:00 前确认新网站两页文案</strong></p>
+<p>小林，你好：</p>
+<p>请在 6 月 14 日 17:00 前审阅共享文档中的产品介绍页和常见问题页文案。如需修改，请直接在文档中标注；如无修改，请回复本邮件确认。</p>
+<p>新网站的页面开发已完成，计划于 6 月 20 日上线。若文案未能按时确认，开发团队将无法按原计划完成这两页的发布前检查。先上线其余页面只是备选方案，尚待项目负责人批准。</p>
+<p>谢谢。</p>
+<h2 id="part-5">发送前按收件人的操作顺序检查</h2>
+<p>先只看主题和首段：不继续阅读，也应知道谁要做什么、何时完成。再按邮件中的请求实际走一遍。上面的示例提到共享文档，发送前就要补上真实链接，并确认小林拥有批注权限。</p>
+<p>最后对照原始记录核对日期、人员和审批状态。若初稿仍出现“请尽快反馈”，可要求 Copilot 只修改第一段：用记录中的截止时间替换“尽快”，并分别说明有修改和无修改时如何回复。这样要求更具体，改动也便于逐句核对。</p>
+</div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先分清谁要行动，谁只需知情</a><a href="#part-2" class="">给 Copilot 一份可以直接核对的记录</a><a href="#part-3" class="">在 Outlook 中写明起草要求</a><a href="#part-4" class="">收件人会读到的一封邮件</a><a href="#part-5" class="">发送前按收件人的操作顺序检查</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

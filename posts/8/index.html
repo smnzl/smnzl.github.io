@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通义千问怎么整理用户反馈？从十条留言里找出优先改进项</title><meta name="description" content="把十条留言交给通义千问，目标不是生成笼统摘要，而是得到一张清单：谁遇到了什么问题、影响有多大、下一步该核实什么。下面用一组虚构的电商小程序留言，演示分类、计数和确定优先改进项。 编号并隐去个人信息 实际整理前，先去掉姓名、手机号和订单号；设备、版本和时间如已知可保留。下"><link rel="canonical" href="https://smnzl.github.io/posts/8/"><meta property="og:url" content="https://smnzl.github.io/posts/8/">
+<meta property="og:type" content="article"><meta property="og:title" content="通义千问怎么整理用户反馈？从十条留言里找出优先改进项"><meta property="og:description" content="把十条留言交给通义千问，目标不是生成笼统摘要，而是得到一张清单：谁遇到了什么问题、影响有多大、下一步该核实什么。下面用一组虚构的电商小程序留言，演示分类、计数和确定优先改进项。 编号并隐去个人信息 实际整理前，先去掉姓名、手机号和订单号；设备、版本和时间如已知可保留。下">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"通义千问怎么整理用户反馈？从十条留言里找出优先改进项","description":"把十条留言交给通义千问，目标不是生成笼统摘要，而是得到一张清单：谁遇到了什么问题、影响有多大、下一步该核实什么。下面用一组虚构的电商小程序留言，演示分类、计数和确定优先改进项。 编号并隐去个人信息 实际整理前，先去掉姓名、手机号和订单号；设备、版本和时间如已知可保留。下","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/8/","inLanguage":"zh-CN"}</script>
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}a,summary,button{cursor:pointer}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:72px}
+.bar,main{max-width:1090px;margin:auto;padding:0 32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;font-size:14px}.bar a,.links a,.list a{text-decoration:none}.bar a:hover,.links a:hover,.list a:hover{text-decoration:underline}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-weight:700;font-size:20px}.brand svg{flex:none;color:var(--accent)}nav{display:flex;gap:22px;flex:none}
+main{margin:58px auto 0}.article{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:72px}
+h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);margin:14px 0 18px}h2{font-size:26px;margin:44px 0 16px}h3{font-size:21px;margin:30px 0 12px}.meta,footer,.crumb{font-size:14px;color:var(--soft)}.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}.tag{color:var(--accent);background:var(--wash);padding:2px 10px;border-radius:5px}
+.body{font-size:17px;line-height:1.95}.body p{margin:1em 0}.body li{margin:.45em 0}.body ul,.body ol{padding-left:1.5em}.body li::marker{color:var(--accent)}img{max-width:100%}pre,blockquote{overflow:auto;background:var(--wash);margin:22px 0;padding:15px 22px;border-radius:8px}blockquote p{margin:0!important}code{font-size:.91em;background:var(--wash);padding:2px 4px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px}th{background:var(--wash)}
+.promotion{border:1px solid var(--line);background:var(--wash);padding:16px 22px;border-radius:12px;margin:28px 0;font-size:16px}.promotion>span{color:var(--soft);font-size:12px}.promotion p{margin:6px 0}.promotion h2,.promotion h3{margin:6px 0;font-size:20px}aside{margin-top:48px}.links{position:sticky;top:36px;max-height:86vh;overflow:auto;border-left:1px solid var(--line);padding-left:22px;font-size:14px}.links b{display:block;margin-bottom:15px}.links a{display:block;color:var(--soft);margin:10px 0}.links a:hover,.links a.active{color:var(--accent)}.links a.sub{padding-left:16px;font-size:13px}.links a.active{font-weight:650}details{display:none}hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.archive{max-width:850px}.archive input{font:inherit;padding:11px 16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:8px 0 16px}.list article{border-bottom:1px solid var(--line);padding:24px 0}.list h2{margin:8px 0}.list a{color:var(--ink)}.list p{color:var(--soft);margin:8px 0;font-size:15px}
+@media(max-width:840px){main,.bar{padding:0 21px}main{margin-top:32px}.article{display:block}aside{display:none}details{display:block;background:var(--wash);border-radius:8px;padding:10px 16px;margin:18px 0}details .links{border:none;padding:0;max-height:none}.bar{min-height:62px}.brand{font-size:17px}.body{font-size:16px}h2{font-size:23px}.meta{gap:8px 13px;margin-bottom:22px}footer{margin-top:48px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14211f;--ink:#f0f4ee;--line:#31423e;--soft:#adbeb7;--accent:#82dfc4;--wash:#203530}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><header><div class="bar">
+<a class="brand" href="https://smnzl.github.io/posts/"><svg width="27" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M3 9l12-6 12 6-12 6zM3 15l12 6 12-6M3 21l12 6 12-6"/></svg>smnzl</a>
+<nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
+<main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　用户反馈</div>
+ <h1>通义千问怎么整理用户反馈？从十条留言里找出优先改进项</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 3 分钟</span><span>925 字</span><a href="https://github.com/smnzl/blog/blob/main/a/%E9%80%9A%E4%B9%89%E5%8D%83%E9%97%AE%E6%80%8E%E4%B9%88%E6%95%B4%E7%90%86%E7%94%A8%E6%88%B7%E5%8F%8D%E9%A6%88%EF%BC%9F%E4%BB%8E%E5%8D%81%E6%9D%A1%E7%95%99%E8%A8%80%E9%87%8C%E6%89%BE%E5%87%BA%E4%BC%98%E5%85%88%E6%94%B9%E8%BF%9B%E9%A1%B9.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">编号并隐去个人信息</a><a href="#part-2" class="">分类后核对条数</a><a href="#part-3" class="">先看风险，再看次数</a><a href="#part-4" class="">改成可验收的任务</a></div></details>
+ <div class="body"><p>把十条留言交给通义千问，目标不是生成笼统摘要，而是得到一张清单：谁遇到了什么问题、影响有多大、下一步该核实什么。下面用一组虚构的电商小程序留言，演示分类、计数和确定优先改进项。</p><section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
+</section>
+<h2 id="part-1">编号并隐去个人信息</h2>
+<p>实际整理前，先去掉姓名、手机号和订单号；设备、版本和时间如已知可保留。下列十条只供演示：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>留言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>点提交后一直转圈，最后没下成单。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>领了新人券，结账时找不到在哪儿选。</td>
+</tr>
+<tr>
+<td>03</td>
+<td>显示已发货，却看不到快递单号。</td>
+</tr>
+<tr>
+<td>04</td>
+<td>提交后页面卡住，返回重试才成功。</td>
+</tr>
+<tr>
+<td>05</td>
+<td>每次下单都要重填地址，能否保存？</td>
+</tr>
+<tr>
+<td>06</td>
+<td>收到两条扣款短信，但我只买了一单。</td>
+</tr>
+<tr>
+<td>07</td>
+<td>优惠券入口太靠下，翻了半天才看到。</td>
+</tr>
+<tr>
+<td>08</td>
+<td>订单只写“运输中”，找不到可复制的单号。</td>
+</tr>
+<tr>
+<td>09</td>
+<td>点提交后一直转圈，不知订单有没有生成。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>上次保存的地址，这次下单又不见了。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-2">分类后核对条数</h2>
+<p>把表格交给模型，并要求：按操作环节和具体问题分组；每条只归入一个主问题，附带诉求单独备注；表格包含问题、编号、条数、影响和待核实事项；区分原话现象与推测原因；最后检查 01 至 10 是否遗漏或重复。</p>
+<p>这样可得到五组：提交后卡住或结果不明（01、04、09，3条）；优惠券入口难找（02、07，2条）；找不到快递单号（03、08，2条）；地址不能沿用（05、10，2条）；疑似重复扣款（06，1条）。名称要贴住原话：三人都提到卡住，但只有 01 明确说没下成单，不能把三人都写成“下单失败”。</p>
+<h2 id="part-3">先看风险，再看次数</h2>
+<p>让模型按资金风险、是否阻断下单、有无临时办法建议顺序，并写出依据编号，以及哪些信息会改变排序。</p>
+<p>这批留言宜先做两件事。其一，核实 06：两条短信不足以证明重复扣款，应经安全渠道核对订单和支付记录，确认是否有两笔成功扣款。其二，排查 01、04、09：先看卡住时订单是否已生成。已生成却无提示，就先补状态和查看入口；未生成，再查提交失败原因。</p>
+<p>另外三组各两条，暂不能可靠分先后。可补问：没找到券是否放弃付款，重填地址时是否同一账号。</p>
+<h2 id="part-4">改成可验收的任务</h2>
+<p>订单提交可写成：即使等待超时，用户也能看到当前状态，并知道去哪里确认订单是否生成。测试覆盖成功、失败和结果未知。十条留言只代表这批材料；三条提到卡住，不等于三成用户遇到。排期前还要用订单记录、工单和复现结果核对影响范围。</p>
+</div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">编号并隐去个人信息</a><a href="#part-2" class="">分类后核对条数</a><a href="#part-3" class="">先看风险，再看次数</a><a href="#part-4" class="">改成可验收的任务</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>
