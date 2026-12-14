@@ -1,7 +1,18 @@
 {
   "version": 1,
   "base": "https://smnzl.github.io",
+  "mdRepo": "smnzl/blog",
+  "mdBranch": "main",
   "posts": [
+    {
+      "title": "ChatGPT 怎么练英语口语？用一次酒店入住对话练习追问",
+      "slug": "1",
+      "dir": "a",
+      "file": "ChatGPT 怎么练英语口语？用一次酒店入住对话练习追问.md",
+      "day": "2026-12-14",
+      "description": "用 ChatGPT 练口语，最值得练的不是背一整段自我介绍，而是听完对方一句话，立刻追问还没弄清的细节。酒店入住很适合这种练习：时间、行李和费用都会影响你的决定。下面用一次提前到店，把“听懂—追问—做决定”走一遍。 先设场景，并限制每次只说一句 语音对话最接近真实交流。",
+      "tag": "英语学习"
+    },
     {
       "title": "Gemini 怎么整理会议纪要？把讨论转成决定和待办事项",
       "slug": "gemini",
@@ -40,12 +51,10 @@
     }
   ],
   "managed": {
-    "posts/index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
-    "sitemap.xml": "da1abdb3f5d9ae30cd9a57f9399ec26748bfd99e",
-    "index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
-    "_index/a.md": "128c5fef4c2e19702c3ec0d360eb49e99e1fac44",
-    "README.md": "5c2dcca4040740094f171184f8902993f15711fd"
-  },
-  "mdRepo": "smnzl/blog",
-  "mdBranch": "main"
+    "posts/index.html": "4a12b4e705c405568b9c9eae53dc69aa08934989",
+    "sitemap.xml": "94da63f967d1666ca30f15692134fc5f21cde6b4",
+    "index.html": "4a12b4e705c405568b9c9eae53dc69aa08934989",
+    "_index/a.md": "744d2c6c46d727fc0f3a60c71094e3c4eebe8a68",
+    "README.md": "775b53e17165b4106fb518eeb2b03e84bc264fd5"
+  }
 }
