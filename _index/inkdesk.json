@@ -43,6 +43,9 @@
     "posts/index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
     "sitemap.xml": "da1abdb3f5d9ae30cd9a57f9399ec26748bfd99e",
     "index.html": "d5b02e2a3e48a67e77581dc36edbb104777be7d1",
-    "_index/a.md": "128c5fef4c2e19702c3ec0d360eb49e99e1fac44"
-  }
+    "_index/a.md": "128c5fef4c2e19702c3ec0d360eb49e99e1fac44",
+    "README.md": "5c2dcca4040740094f171184f8902993f15711fd"
+  },
+  "mdRepo": "smnzl/blog",
+  "mdBranch": "main"
 }
