@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码</title><meta name="description" content="面对陌生项目，不必先让 Cursor 通读整个目录。更稳妥的做法是选一个能在页面上操作的按钮，从显示文字出发，沿点击或提交事件找到业务函数、接口和页面更新。下面以“保存资料”为例，看清一次操作经过哪些文件，再判断改需求该从哪里下手。 先观察按钮的实际行为 打开个人资料页"><link rel="canonical" href="https://smnzl.github.io/posts/15/"><meta property="og:url" content="https://smnzl.github.io/posts/15/">
-<meta property="og:type" content="article"><meta property="og:title" content="Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码"><meta property="og:description" content="面对陌生项目，不必先让 Cursor 通读整个目录。更稳妥的做法是选一个能在页面上操作的按钮，从显示文字出发，沿点击或提交事件找到业务函数、接口和页面更新。下面以“保存资料”为例，看清一次操作经过哪些文件，再判断改需求该从哪里下手。 先观察按钮的实际行为 打开个人资料页">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码","description":"面对陌生项目，不必先让 Cursor 通读整个目录。更稳妥的做法是选一个能在页面上操作的按钮，从显示文字出发，沿点击或提交事件找到业务函数、接口和页面更新。下面以“保存资料”为例，看清一次操作经过哪些文件，再判断改需求该从哪里下手。 先观察按钮的实际行为 打开个人资料页","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/15/","inLanguage":"zh-CN"}</script>
+<title>Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码</title><meta name="description" content="保存昵称后，右上角为什么还是旧名字？跟着 Cursor 从按钮找到提交函数和页头数据，用一个小程序重现两个名字没有同步的原因。"><link rel="canonical" href="https://smnzl.github.io/posts/15/"><meta property="og:url" content="https://smnzl.github.io/posts/15/">
+<meta property="og:type" content="article"><meta property="og:title" content="Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码"><meta property="og:description" content="保存昵称后，右上角为什么还是旧名字？跟着 Cursor 从按钮找到提交函数和页头数据，用一个小程序重现两个名字没有同步的原因。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码","description":"保存昵称后，右上角为什么还是旧名字？跟着 Cursor 从按钮找到提交函数和页头数据，用一个小程序重现两个名字没有同步的原因。","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/15/","inLanguage":"zh-CN"}</script>
 <style>
 :root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
@@ -20,24 +20,69 @@ h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:
 <nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
 <main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　编程工具</div>
  <section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
-</section><h1>Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 4 分钟</span><span>1149 字</span><a href="https://github.com/smnzl/blog/blob/main/a/Cursor%20%E6%80%8E%E4%B9%88%E8%AF%BB%E6%87%82%E9%99%8C%E7%94%9F%E9%A1%B9%E7%9B%AE%EF%BC%9F%E6%B2%BF%E7%9D%80%E4%B8%80%E4%B8%AA%E6%8C%89%E9%92%AE%E6%89%BE%E5%88%B0%E7%9B%B8%E5%85%B3%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></div>
- <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先观察按钮的实际行为</a><a href="#part-2" class="">用文案定位页面组件</a><a href="#part-3" class="">从按钮追到保存函数</a><a href="#part-4" class="">对照网络请求核实路径</a><a href="#part-5" class="">写成一条可复查的调用链</a></div></details>
- <div class="body"><p>面对陌生项目，不必先让 Cursor 通读整个目录。更稳妥的做法是选一个能在页面上操作的按钮，从显示文字出发，沿点击或提交事件找到业务函数、接口和页面更新。下面以“保存资料”为例，看清一次操作经过哪些文件，再判断改需求该从哪里下手。</p>
-<h2 id="part-1">先观察按钮的实际行为</h2>
-<p>打开个人资料页，改昵称后点击“保存资料”。记下三件事：改之前按钮能否点击，点击后有没有“保存中”，成功后页头昵称是否一起变化。</p>
-<p>这些现象用来核对代码。项目里若有多个同名按钮，可用页面路径、相邻输入框和成功提示区分。资料页和团队设置页都可能写“保存资料”，但只有前者旁边有“昵称”。</p>
-<h2 id="part-2">用文案定位页面组件</h2>
-<p>在 Cursor 里全局搜索：Windows 与 Linux 用 <code>Ctrl+Shift+F</code>，macOS 用 <code>Cmd+Shift+F</code>，关键词用“保存资料”。优先查看同时出现昵称输入框和按钮的文件。</p>
-<p>若只命中语言包，先记下键名。例如 <code>profile.save</code> 的译文是“保存资料”，再搜索这个键，找到 <code>t('profile.save')</code> 所在组件。结果仍很多时，把当前路由交给 Cursor，并要求只说明、不改代码：“当前页面是 <code>/settings/profile</code>。请从路由找到实际渲染该按钮的组件，列出文件、组件名和判断依据。”示例路径要换成项目中的真实路径。</p>
-<h2 id="part-3">从按钮追到保存函数</h2>
-<p>按钮上不一定有 <code>onClick</code>。常见情况是表单 <code>onSubmit</code> 绑定 <code>handleSubmit(saveProfile)</code>，按钮以 <code>type=&quot;submit&quot;</code> 提交，并用 <code>loading</code> 控制“保存中”。此时要看 <code>form</code>，而不是只看按钮本身。</p>
-<p>光标放在 <code>saveProfile</code> 上按 <code>F12</code> 跳到定义。函数若来自 Hook，就继续进入 Hook，或选中代码问 Cursor：从表单提交到发出请求，按顺序列出函数和文件，标明校验与组装参数的位置；找不到实现则标为待确认。同时核对会提前结束的条件，例如昵称为空导致校验失败，后面的保存函数不会执行。</p>
-<h2 id="part-4">对照网络请求核实路径</h2>
-<p>打开浏览器开发者工具的网络面板，筛选 Fetch/XHR，清空后再保存一次。把请求方法、地址和请求体，与 Cursor 定位到的接口函数对照。</p>
-<p>页面字段是 <code>nickname</code>，请求体却是 <code>display_name</code>，就搜索后者，找到转换代码。以后调整提交内容，先看这段映射。请求成功但页头仍是旧昵称时，继续检查成功回调是否更新了共享状态，或是否重新获取了用户信息。</p>
-<h2 id="part-5">写成一条可复查的调用链</h2>
-<p>请 Cursor 只依据已核对的代码整理笔记，顺序为页面组件、表单提交、参数转换、接口请求、成功后的更新。每步写路径和函数名，未验证环节单独列出。</p>
-<p>若新需求是“昵称没改就禁用保存”，从 <code>disabled</code> 和表单是否变更查起；若是“保存后同步页头”，直接看成功回调和页头的数据来源。核对过的调用链，就是下次改动的导航图。</p>
+</section><h1>Cursor 怎么读懂陌生项目？沿着一个按钮找到相关代码</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 5 分钟</span><span>1635 字</span><a href="https://github.com/smnzl/blog/blob/main/a/Cursor%20%E6%80%8E%E4%B9%88%E8%AF%BB%E6%87%82%E9%99%8C%E7%94%9F%E9%A1%B9%E7%9B%AE%EF%BC%9F%E6%B2%BF%E7%9D%80%E4%B8%80%E4%B8%AA%E6%8C%89%E9%92%AE%E6%89%BE%E5%88%B0%E7%9B%B8%E5%85%B3%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">搜到了三个“保存资料”，该打开哪一个？</a><a href="#part-2" class="">“已保存”这三个字证明了什么？</a><a href="#part-3" class="">回到项目里，找一处已经做对的地方</a></div></details>
+ <div class="body"><p>你刚接手一个项目，分到的第一个任务只有一句话。“改完昵称，右上角还是原来的名字，帮忙看一下。”</p>
+<p>在自己的开发环境里试了一遍，果然如此。把“小林”改成“林夏”，点“保存资料”，输入框下面出现“已保存”，右上角依然写着“小林”。有意思的是，刷新页面之后，两处名字又一致了。</p>
+<p>这条线索能帮你省下不少时间。假如让 Cursor 从头介绍项目，你可能先读到一大段目录说明。现在你有了一个具体的问题可以问它。<strong>点完保存，页面上这两个名字分别从哪里来？</strong></p>
+<h2 id="part-1">搜到了三个“保存资料”，该打开哪一个？</h2>
+<p>用一个虚构的小项目来走一遍。个人设置页的地址是 <code>/settings/profile</code>，昵称框旁边还有一项“个人简介”。在 Cursor 里全局搜索“保存资料”，假设找到三处结果。</p>
+<table>
+<thead>
+<tr>
+<th>搜索结果</th>
+<th>打开后看到的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zh.json</code></td>
+<td>文案对应的键名是 <code>profile.save</code></td>
+</tr>
+<tr>
+<td><code>TeamSettings.js</code></td>
+<td>输入框填写的是团队名称</td>
+</tr>
+<tr>
+<td><code>ProfileForm.test.js</code></td>
+<td>测试里有“昵称”和“个人简介”</td>
+</tr>
+</tbody>
+</table>
+<p>这里最值得读的是测试文件。看它导入了哪个表单，再去查谁在用这个表单。语言包也用得上，用键名再搜一次，可以找到页面上引用这段文字的位置。</p>
+<p>把搜到的几个文件和路由配置一起交给 Cursor，试着这样问。</p>
+<blockquote>
+<p>请只读这几个文件。从路由 /settings/profile 出发，找出实际显示昵称输入框和“保存资料”的组件。说明按钮如何触发表单提交，给出文件名和对应的函数。对没有代码依据的环节，请告诉我还需要看哪个文件。</p>
+</blockquote>
+<p>假如答案停在一个通用的按钮组件上，往外再看一层。在这个例子里，按钮的类型是 <code>submit</code>，表单通过 <code>onSubmit</code> 调用 <code>saveProfile</code>。只盯着按钮找点击事件，很容易在这里绕上一圈。</p>
+<h2 id="part-2">“已保存”这三个字证明了什么？</h2>
+<p>沿着 <code>saveProfile</code> 往下读，先找那句成功提示。假设它出现在保存结果写回表单之后，你已经能解释为什么输入框里的名字是新的。右上角呢？</p>
+<p>为了看清两处显示的差别，把示例项目里的逻辑缩成下面这段 JavaScript。可以直接放进本地空文件，用 Node.js 运行。</p>
+<pre><code class="language-js">const session = { name: '小林' }
+const form = { name: session.name }
+const header = () =&gt; session.name
+
+function saveProfile(value) {
+  const saved = { name: value.trim() }
+  form.name = saved.name
+  console.log('已保存', form.name, header())
+}
+
+saveProfile(' 林夏 ')
+</code></pre>
+<p>屏幕上会出现“已保存 林夏 小林”。创建表单时，两个对象里的名字相同。后来给表单重新赋值，页头读取的 <code>session.name</code> 还留在原处。</p>
+<p>在小例子里，在打印语句前面加一行 <code>session.name = saved.name</code>，再运行一次，就能看到两个“林夏”。实际项目如果用专门的状态管理工具，还要看其他页面怎样通知页头重新显示。</p>
+<h2 id="part-3">回到项目里，找一处已经做对的地方</h2>
+<p>这时可以再请 Cursor 帮一个忙。</p>
+<blockquote>
+<p>请找出页头渲染昵称时读取的字段。项目里修改头像之后，页头头像是怎样更新的？请并排展示修改头像和修改昵称成功后的代码，只比较它们怎样更新当前用户资料。</p>
+</blockquote>
+<p>为什么要找头像？它和昵称经常挨在一起。如果改头像能立即生效，你就有了一段可以对照的代码。假设头像保存成功后调用了 <code>refreshUser()</code>，再打开这个函数，确认它更新的确实是页头读取的那份资料。</p>
+<p>走到这里，可以在任务里留下一段别人也能复查的笔记。</p>
+<blockquote>
+<p>个人设置页由 ProfileForm 提交。保存成功后，saveProfile 只更新了表单。页头从 session 读取昵称，刷新页面时才重新填入。头像保存后会调用 refreshUser，下一步在昵称保存成功后复用这段逻辑，并检查保存失败时页头是否保留旧名。</p>
+</blockquote>
+<p>测试改动时，先别刷新页面。点下保存按钮，看看右上角的名字有没有跟着变。这才是同事最初请你解决的问题。</p>
 </div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
- <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先观察按钮的实际行为</a><a href="#part-2" class="">用文案定位页面组件</a><a href="#part-3" class="">从按钮追到保存函数</a><a href="#part-4" class="">对照网络请求核实路径</a><a href="#part-5" class="">写成一条可复查的调用链</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">搜到了三个“保存资料”，该打开哪一个？</a><a href="#part-2" class="">“已保存”这三个字证明了什么？</a><a href="#part-3" class="">回到项目里，找一处已经做对的地方</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
 <script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

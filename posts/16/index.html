@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</title><meta name="description" content="用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 "><link rel="canonical" href="https://smnzl.github.io/posts/16/"><meta property="og:url" content="https://smnzl.github.io/posts/16/">
-<meta property="og:type" content="article"><meta property="og:title" content="GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件"><meta property="og:description" content="用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 ">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件","description":"用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。 先固定可核对的规则 假设商品小计满 100 元减 10 元，满 200 ","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/16/","inLanguage":"zh-CN"}</script>
+<title>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</title><meta name="description" content="用 GitHub Copilot 给购物车补八笔订单的测试。用相差一分钱的商品小计，检查满减门槛是否包含等号，以及运费有没有算错。"><link rel="canonical" href="https://smnzl.github.io/posts/16/"><meta property="og:url" content="https://smnzl.github.io/posts/16/">
+<meta property="og:type" content="article"><meta property="og:title" content="GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件"><meta property="og:description" content="用 GitHub Copilot 给购物车补八笔订单的测试。用相差一分钱的商品小计，检查满减门槛是否包含等号，以及运费有没有算错。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件","description":"用 GitHub Copilot 给购物车补八笔订单的测试。用相差一分钱的商品小计，检查满减门槛是否包含等号，以及运费有没有算错。","datePublished":"2026-12-14","mainEntityOfPage":"https://smnzl.github.io/posts/16/","inLanguage":"zh-CN"}</script>
 <style>
 :root{color-scheme:light;--bg:#fffefa;--ink:#202e2c;--line:#e3e5df;--soft:#616d68;--accent:#006e5a;--wash:#edf4ee}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
@@ -20,43 +20,101 @@ h1,h2,h3{line-height:1.38;letter-spacing:-.018em;text-wrap:balance}h1{font-size:
 <nav><a href="https://smnzl.github.io/posts/">文章归档</a><a href="https://smnzl.github.io/posts/#search">搜索</a></nav></div></header>
 <main class="article"><article><div class="crumb"><a href="https://smnzl.github.io/posts/">文章</a>　/　软件测试</div>
  <section class="promotion" aria-label="推广"><span>推广</span><p><strong><a rel="sponsored nofollow noopener" href="https://bit.ly/bewildcard">特别推荐 · Roogoo 注册入口</a></strong></p>
-</section><h1>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 5 分钟</span><span>1504 字</span><a href="https://github.com/smnzl/blog/blob/main/a/GitHub%20Copilot%20%E6%80%8E%E4%B9%88%E8%A1%A5%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BC%9F%E4%BB%8E%E8%B4%AD%E7%89%A9%E8%BD%A6%E6%BB%A1%E5%87%8F%E8%A7%84%E5%88%99%E6%89%BE%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6.md">Markdown 原文 ↗</a></div>
- <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先固定可核对的规则</a><a href="#part-2" class="">每个门槛前后各测一分钱</a><a href="#part-3" class="">按核对结果生成测试</a><a href="#part-4" class="">确认测试能够抓住错误</a></div></details>
- <div class="body"><p>用 GitHub Copilot 补单元测试，先不要追求用例数量，而要找出只差一分钱、优惠结果就必须改变的输入。下面以购物车满减为例，说明如何核对边界、生成测试，并确认这些测试真能发现算错的优惠。</p>
-<h2 id="part-1">先固定可核对的规则</h2>
-<p>假设商品小计满 100 元减 10 元，满 200 元减 30 元。“满”按大于或等于门槛计算。两档不叠加，只取已达到的最高一档，每笔订单只减一次。运费不计入门槛，但要加入实付金额。</p>
-<p>待测函数是 <code>payable(subtotal_fen, shipping_fen)</code>，参数与返回值都以分为单位。打开函数和已有测试后，第一步只要求分析，不写代码：</p>
+</section><h1>GitHub Copilot 怎么补单元测试？从购物车满减规则找边界条件</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time><span>约 6 分钟</span><span>1845 字</span><a href="https://github.com/smnzl/blog/blob/main/a/GitHub%20Copilot%20%E6%80%8E%E4%B9%88%E8%A1%A5%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BC%9F%E4%BB%8E%E8%B4%AD%E7%89%A9%E8%BD%A6%E6%BB%A1%E5%87%8F%E8%A7%84%E5%88%99%E6%89%BE%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6.md">Markdown 原文 ↗</a></div>
+ <details><summary>文章目录</summary><div class="links"><a href="#part-1" class="">先让 Copilot 当一回收银员</a><a href="#part-2" class="">这张表里，哪两行最容易漏？</a><a href="#part-3" class="">把八张小票写进一个测试文件</a><a href="#part-4" class="">故意算错一次，看看谁会提醒你</a></div></details>
+ <div class="body"><p>购物车里放了 199.99 元的商品，结账要付 189.99 元。再添一分钱，实付突然变成了 170 元。面对这两个数字，你会先怀疑哪一个算错了？</p>
+<p>假设小店正在做满减，满 100 元减 10 元，满 200 元减 30 元，每单只享受一次最高档优惠，暂且免运费。算一遍就知道，两笔账都对。多花一分钱，换来多减 20 元，最后反倒少付了 19.99 元。</p>
+<p>如果让 GitHub Copilot 给购物车补测试，选 120 元和 230 元做例子，两档优惠都能测到。可要是程序恰好把“满 200”写成了“超过 200”，这两条测试都会通过。最值得留在测试里的，正是上面那两笔看起来有点奇怪的订单。</p>
+<h2 id="part-1">先让 Copilot 当一回收银员</h2>
+<p>给它看项目里的待测函数签名和已有测试，再把活动规则单独写一遍。这里还要补充一个容易引起误会的约定，运费要收，但不能拿来凑满减。</p>
 <blockquote>
-<p>对照上述规则和已有测试，列出尚未覆盖的边界。用表格给出商品小计、运费、预期实付和理由，金额统一用分。若实现与规则冲突，请单独指出。</p>
+<p>我在给自己的练习项目补测试。payable 接收商品小计和运费，返回实付金额，单位都是分。商品满 100 元减 10 元，满 200 元减 30 元，每单只用一次最高档，运费最后另加。请按活动规则独立算账，列出两个门槛前后一分钱和刚好达标的订单。标出已有测试漏掉了哪些，先别改代码。</p>
 </blockquote>
-<p>规则必须独立于实现给出。假如代码把“满 100 元”写成“超过 100 元”，Copilot 顺着实现生成预期，就会把错误一起写进测试。交给它之前先复算单位：100 元是 10000 分，减免 10 元应减去 1000 分，不是减去 10。</p>
-<h2 id="part-2">每个门槛前后各测一分钱</h2>
-<p>运费先设为 0：差 1 分未满首档的 9999 分，实付仍是 9999；刚好 10000 分减 10 元，实付 9000；10001 分继续减 10 元，实付 9001。尚未满第二档的 19999 分，实付 18999；刚好 20000 分改为减 30 元且不叠加，实付 17000；20001 分仍减 30 元，实付 17001。</p>
-<p>刚好满 200 元最值得单独核对。实付变成 190 元，多半是命中首档后提前返回；变成 160 元，则是 10 元和 30 元被叠加。</p>
-<p>再补两种门槛序列不容易暴露的情况：小计 9999 分、运费 600 分，实付应为 10599 分，不能因为加上运费达到 100 元就减免；小计 40000 分且免运费，实付应为 37000 分，不能按两个 200 元重复扣减。</p>
-<h2 id="part-3">按核对结果生成测试</h2>
-<p>确认项目使用 pytest 后，再让 Copilot 用参数化用例补齐上述场景，保留已有测试并跳过重复项。预期金额直接写入核对过的整数，不要在测试里重写满减算法，同时沿用现有导入。</p>
-<pre><code class="language-python">@pytest.mark.parametrize(
-    &quot;subtotal, shipping, expected&quot;,
-    [
-        (9999, 0, 9999),
-        (10000, 0, 9000),
-        (10001, 0, 9001),
-        (19999, 0, 18999),
-        (20000, 0, 17000),
-        (20001, 0, 17001),
-        (9999, 600, 10599),
-        (40000, 0, 37000),
-    ],
-)
-def test_payable(subtotal, shipping, expected):
-    assert payable(subtotal, shipping) == expected
+<p>为什么要强调独立算账？如果测试里的预期金额也照着现有程序推算，程序和测试可能在同一个地方把“满”理解错。</p>
+<h2 id="part-2">这张表里，哪两行最容易漏？</h2>
+<p>先把运费设成零，以元为单位看一眼顾客会看到的账单。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">商品小计</th>
+<th style="text-align:right">本单优惠</th>
+<th style="text-align:right">实付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">99.99</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">99.99</td>
+</tr>
+<tr>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">90.00</td>
+</tr>
+<tr>
+<td style="text-align:right">100.01</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">90.01</td>
+</tr>
+<tr>
+<td style="text-align:right">199.99</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">189.99</td>
+</tr>
+<tr>
+<td style="text-align:right">200.00</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">170.00</td>
+</tr>
+<tr>
+<td style="text-align:right">200.01</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">170.01</td>
+</tr>
+</tbody>
+</table>
+<p>只有刚好 100 元和刚好 200 元这两行，能分别辨别两个门槛是否包含等号。留着它们上下相邻的订单还有一个好处。假如 200 元算错，200.01 元却算对了，就可以优先检查等号。如果两行都只减了 10 元，就要看看程序会不会遇到第一档优惠就提前返回了。</p>
+<p>接下来把运费加回来。买 99.99 元的东西，付 6 元运费，合计虽然过百，却要原价支付 105.99 元。再试一笔 400 元的订单，看看程序有没有擅自把“满 200 减 30”理解成“每满 200 减 30”。</p>
+<p>还可以换个角度检查表格。用每笔商品小计加上运费，再减去实付金额，算出的差额只能是零、十元或三十元。假如一笔两百元的免运费订单只收了一百六十元，差额竟有四十元，就该查查两档优惠是不是一起扣了。</p>
+<h2 id="part-3">把八张小票写进一个测试文件</h2>
+<p>这时再给 Copilot 一个具体任务。</p>
+<blockquote>
+<p>请把六行表格和后两笔订单换算成整数分，用 Python 标准库 unittest 写成一组子测试。预期金额填手算结果。失败时我要能看出是哪笔订单出了问题。</p>
+</blockquote>
+<p>以下是一个可以独立运行的练习，保存为 <code>test_cart.py</code>。为了方便试验，文件开头放了一份示例实现。接入自己的项目时，删去这个函数，从项目中导入真正的 <code>payable</code>。</p>
+<pre><code class="language-python">import unittest
+
+def payable(subtotal, shipping):
+    discount = 0
+    if subtotal &gt;= 20000:
+        discount = 3000
+    elif subtotal &gt;= 10000:
+        discount = 1000
+    return subtotal - discount + shipping
+
+class CartTest(unittest.TestCase):
+    def test_receipts(self):
+        for goods, fee, expected in [
+            (9999, 0, 9999),
+            (10000, 0, 9000),
+            (10001, 0, 9001),
+            (19999, 0, 18999),
+            (20000, 0, 17000),
+            (20001, 0, 17001),
+            (9999, 600, 10599),
+            (40000, 0, 37000),
+        ]:
+            with self.subTest(goods=goods, fee=fee):
+                self.assertEqual(payable(goods, fee), expected)
+
+if __name__ == '__main__':
+    unittest.main()
 </code></pre>
-<p>以上示例假设文件已经导入 <code>pytest</code> 和 <code>payable</code>。测试只比较结果，才能在实现算错时失败。生成后还要核对参数顺序，避免小计、运费和预期值错位；10599 这个结果可以同时发现“运费被算进门槛”和“实付漏加运费”两类错误。</p>
-<p>这组用例只覆盖金额计算。数量、库存和退款应另写测试，不要塞进同一组参数，否则失败时难以判断是门槛错了，还是其他规则错了。</p>
-<h2 id="part-4">确认测试能够抓住错误</h2>
-<p>先运行 <code>pytest -q</code>，确认新增和原有测试都通过。随后仅在本地把首档条件从 <code>&gt;= 10000</code> 临时改成 <code>&gt; 10000</code> 并重新运行。小计恰好 10000 分的用例应当失败；如果它仍通过，说明刚好满门槛的情况没有被断言。验证后撤销改动，再完整跑一次。</p>
-<p>Copilot 若继续建议负数金额、空购物车或优惠券叠加，先查接口约定。这些行为无法只凭满减规则确定，例如负数既可能由本函数拒绝，也可能由上游校验。未确认的内容只记录为待办，不要写成以后必须遵守的断言。</p>
+<h2 id="part-4">故意算错一次，看看谁会提醒你</h2>
+<p>在本地运行 <code>python3 test_cart.py</code>。看到一个测试通过就对了，八笔订单都在这个测试里逐笔核对。</p>
+<p>现在只在练习文件里把 <code>&gt;= 20000</code> 改成 <code>&gt; 20000</code>，再跑一次。失败的那一行会指出商品小计是 20000 分，程序收了 19000 分，预期是 17000 分。多收的 20 元，刚好就是两档优惠的差额。</p>
+<p>把等号补回去再跑一遍。以后再有人调整优惠金额，翻开这几张小票，就能看到顾客在跨过门槛的那一刻究竟该付多少钱。</p>
 </div><hr><a href="https://smnzl.github.io/posts/">← 浏览全部文章</a></article>
- <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先固定可核对的规则</a><a href="#part-2" class="">每个门槛前后各测一分钱</a><a href="#part-3" class="">按核对结果生成测试</a><a href="#part-4" class="">确认测试能够抓住错误</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
+ <aside><div class="links"><b>文章目录</b><a href="#part-1" class="">先让 Copilot 当一回收银员</a><a href="#part-2" class="">这张表里，哪两行最容易漏？</a><a href="#part-3" class="">把八张小票写进一个测试文件</a><a href="#part-4" class="">故意算错一次，看看谁会提醒你</a></div></aside></main><footer><div class="bar"><span>© 2026 smnzl</span><a href="#top">回到顶部 ↑</a></div></footer>
 <script>const sections=[...document.querySelectorAll('.body [id]')];function mark(){const s=sections.filter(h=>h.getBoundingClientRect().top<140).pop();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',!!s&&a.hash==='#'+s.id))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>
